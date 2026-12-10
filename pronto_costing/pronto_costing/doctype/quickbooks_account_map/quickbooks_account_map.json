@@ -1,0 +1,49 @@
+{
+ "actions": [],
+ "creation": "2026-12-09 19:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "erpnext_account",
+  "qbo_account_id",
+  "qbo_account_name"
+ ],
+ "fields": [
+  {
+   "fieldname": "erpnext_account",
+   "fieldtype": "Link",
+   "label": "ERPNext Account",
+   "options": "Account",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 4
+  },
+  {
+   "fieldname": "qbo_account_id",
+   "fieldtype": "Data",
+   "label": "QuickBooks Account ID",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "qbo_account_name",
+   "fieldtype": "Data",
+   "label": "QuickBooks Account Name",
+   "in_list_view": 1,
+   "columns": 4
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-09 19:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Pronto Costing",
+ "name": "QuickBooks Account Map",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1,
+ "editable_grid": 1
+}

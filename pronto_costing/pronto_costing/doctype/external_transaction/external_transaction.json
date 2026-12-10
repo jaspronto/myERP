@@ -1,0 +1,205 @@
+{
+ "actions": [],
+ "creation": "2026-12-09 19:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "source",
+  "txn_type",
+  "external_id",
+  "external_key",
+  "doc_number",
+  "cb0",
+  "txn_date",
+  "due_date",
+  "party_name",
+  "currency",
+  "amount",
+  "balance",
+  "external_status",
+  "sb0",
+  "match_status",
+  "matched_doctype",
+  "matched_name",
+  "cb1",
+  "match_basis",
+  "sb1",
+  "raw"
+ ],
+ "fields": [
+  {
+   "fieldname": "source",
+   "fieldtype": "Select",
+   "label": "Source",
+   "options": "QuickBooks\nBill.com",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "txn_type",
+   "fieldtype": "Data",
+   "label": "Type",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "external_id",
+   "fieldtype": "Data",
+   "label": "External ID",
+   "reqd": 1
+  },
+  {
+   "fieldname": "external_key",
+   "fieldtype": "Data",
+   "label": "Key",
+   "unique": 1
+  },
+  {
+   "fieldname": "doc_number",
+   "fieldtype": "Data",
+   "label": "Document Number",
+   "in_list_view": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "cb0",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "txn_date",
+   "fieldtype": "Date",
+   "label": "Date",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "due_date",
+   "fieldtype": "Date",
+   "label": "Due Date"
+  },
+  {
+   "fieldname": "party_name",
+   "fieldtype": "Data",
+   "label": "Customer / Vendor",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Data",
+   "label": "Currency"
+  },
+  {
+   "fieldname": "amount",
+   "fieldtype": "Float",
+   "label": "Amount",
+   "in_list_view": 1,
+   "precision": "2"
+  },
+  {
+   "fieldname": "balance",
+   "fieldtype": "Float",
+   "label": "Open Balance",
+   "precision": "2"
+  },
+  {
+   "fieldname": "external_status",
+   "fieldtype": "Data",
+   "label": "External Status"
+  },
+  {
+   "fieldname": "sb0",
+   "fieldtype": "Section Break",
+   "label": "Match in ERPNext"
+  },
+  {
+   "fieldname": "match_status",
+   "fieldtype": "Select",
+   "label": "Match Status",
+   "options": "Unmatched\nMatched\nIgnored",
+   "default": "Unmatched",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "matched_doctype",
+   "fieldtype": "Link",
+   "label": "Matched Document Type",
+   "options": "DocType"
+  },
+  {
+   "fieldname": "matched_name",
+   "fieldtype": "Dynamic Link",
+   "label": "Matched Document",
+   "options": "matched_doctype"
+  },
+  {
+   "fieldname": "cb1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "match_basis",
+   "fieldtype": "Data",
+   "label": "Match Basis"
+  },
+  {
+   "fieldname": "sb1",
+   "fieldtype": "Section Break",
+   "label": "Raw Data"
+  },
+  {
+   "fieldname": "raw",
+   "fieldtype": "Code",
+   "label": "Raw Record",
+   "options": "JSON"
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-09 19:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Pronto Costing",
+ "name": "External Transaction",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "Accounts Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "Accounts User",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "hash"
+}

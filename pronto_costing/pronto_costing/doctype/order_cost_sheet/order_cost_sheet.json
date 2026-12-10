@@ -1,0 +1,380 @@
+{
+ "actions": [],
+ "creation": "2026-12-09 19:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "sales_order",
+  "customer",
+  "customer_po",
+  "company",
+  "cb0",
+  "transaction_date",
+  "flow_status",
+  "last_built",
+  "sb_rev",
+  "revenue_ordered",
+  "revenue_delivered",
+  "cb1",
+  "revenue_invoiced",
+  "amount_collected",
+  "cb2",
+  "amount_outstanding",
+  "unbilled_delivered",
+  "sb_cost",
+  "cost_turnkey",
+  "cost_components",
+  "cost_cm_service",
+  "cb3",
+  "cost_other_purchase",
+  "cost_landed",
+  "cost_direct_expense",
+  "cb4",
+  "cost_untraced",
+  "total_actual_cost",
+  "ledger_cogs",
+  "sb_margin",
+  "gross_margin",
+  "gross_margin_pct",
+  "cb5",
+  "committed_purchases",
+  "est_cost_to_complete",
+  "cb6",
+  "projected_margin",
+  "projected_margin_pct",
+  "sb_lines",
+  "lines"
+ ],
+ "fields": [
+  {
+   "fieldname": "sales_order",
+   "fieldtype": "Link",
+   "label": "Sales Order",
+   "options": "Sales Order",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "label": "Customer",
+   "options": "Customer",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "customer_po",
+   "fieldtype": "Data",
+   "label": "Customer PO",
+   "read_only": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb0",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "transaction_date",
+   "fieldtype": "Date",
+   "label": "Order Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "flow_status",
+   "fieldtype": "Data",
+   "label": "Flow Status",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_built",
+   "fieldtype": "Datetime",
+   "label": "Last Rebuilt",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_rev",
+   "fieldtype": "Section Break",
+   "label": "Order to Cash"
+  },
+  {
+   "fieldname": "revenue_ordered",
+   "fieldtype": "Currency",
+   "label": "Ordered (net)",
+   "options": "Company:company:default_currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "revenue_delivered",
+   "fieldtype": "Currency",
+   "label": "Delivered (net)",
+   "options": "Company:company:default_currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "revenue_invoiced",
+   "fieldtype": "Currency",
+   "label": "Invoiced (net)",
+   "options": "Company:company:default_currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "amount_collected",
+   "fieldtype": "Currency",
+   "label": "Collected",
+   "options": "Company:company:default_currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "amount_outstanding",
+   "fieldtype": "Currency",
+   "label": "Receivable Outstanding",
+   "options": "Company:company:default_currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "unbilled_delivered",
+   "fieldtype": "Currency",
+   "label": "Delivered Not Invoiced",
+   "options": "Company:company:default_currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_cost",
+   "fieldtype": "Section Break",
+   "label": "Actual Cost"
+  },
+  {
+   "fieldname": "cost_turnkey",
+   "fieldtype": "Currency",
+   "label": "Turnkey CM Purchases",
+   "options": "Company:company:default_currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cost_components",
+   "fieldtype": "Currency",
+   "label": "Pronto-supplied Components",
+   "options": "Company:company:default_currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cost_cm_service",
+   "fieldtype": "Currency",
+   "label": "CM Service Charges",
+   "options": "Company:company:default_currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "cost_other_purchase",
+   "fieldtype": "Currency",
+   "label": "Other Purchased Goods",
+   "options": "Company:company:default_currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cost_landed",
+   "fieldtype": "Currency",
+   "label": "Freight, Duty and Landed Cost",
+   "options": "Company:company:default_currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cost_direct_expense",
+   "fieldtype": "Currency",
+   "label": "Direct Order Expenses",
+   "options": "Company:company:default_currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "cost_untraced",
+   "fieldtype": "Currency",
+   "label": "Untraced / Valuation Difference",
+   "options": "Company:company:default_currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_actual_cost",
+   "fieldtype": "Currency",
+   "label": "Total Actual Cost",
+   "bold": 1,
+   "in_list_view": 1,
+   "options": "Company:company:default_currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "ledger_cogs",
+   "fieldtype": "Currency",
+   "label": "Of which Stock Ledger COGS",
+   "options": "Company:company:default_currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_margin",
+   "fieldtype": "Section Break",
+   "label": "Margin"
+  },
+  {
+   "fieldname": "gross_margin",
+   "fieldtype": "Currency",
+   "label": "Gross Margin on Delivered",
+   "bold": 1,
+   "options": "Company:company:default_currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "gross_margin_pct",
+   "fieldtype": "Percent",
+   "label": "Gross Margin %",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "committed_purchases",
+   "fieldtype": "Currency",
+   "label": "Open Purchase Commitments",
+   "options": "Company:company:default_currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "est_cost_to_complete",
+   "fieldtype": "Currency",
+   "label": "Est. Cost to Complete",
+   "options": "Company:company:default_currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb6",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "projected_margin",
+   "fieldtype": "Currency",
+   "label": "Projected Margin at Completion",
+   "options": "Company:company:default_currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "projected_margin_pct",
+   "fieldtype": "Percent",
+   "label": "Projected Margin %",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_lines",
+   "fieldtype": "Section Break",
+   "label": "Order Flow and Cost Trace"
+  },
+  {
+   "fieldname": "lines",
+   "fieldtype": "Table",
+   "label": "Lines",
+   "options": "Order Cost Line",
+   "read_only": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-09 19:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Pronto Costing",
+ "name": "Order Cost Sheet",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "Accounts Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Accounts User",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Sales Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Purchase Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Stock Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "field:sales_order",
+ "naming_rule": "By fieldname",
+ "title_field": "sales_order",
+ "track_changes": 0,
+ "in_create": 1,
+ "read_only": 1
+}

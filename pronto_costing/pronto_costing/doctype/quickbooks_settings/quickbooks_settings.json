@@ -1,0 +1,272 @@
+{
+ "actions": [],
+ "creation": "2026-12-09 19:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "enabled",
+  "company",
+  "environment",
+  "cb0",
+  "sync_start_date",
+  "connection_status",
+  "sb_auth",
+  "client_id",
+  "client_secret",
+  "redirect_uri",
+  "cb1",
+  "realm_id",
+  "access_token",
+  "refresh_token",
+  "access_token_expires_at",
+  "oauth_state",
+  "sb_push",
+  "push_sales_invoices",
+  "push_purchase_invoices",
+  "cb2",
+  "push_inventory_journal",
+  "push_journal_entries",
+  "sb_pull",
+  "pull_payments",
+  "default_bank_account",
+  "cb3",
+  "last_pull",
+  "sb_map",
+  "default_qbo_income_account_id",
+  "default_qbo_expense_account_id",
+  "account_map",
+  "sb_bill",
+  "billcom_username",
+  "billcom_password",
+  "cb4",
+  "billcom_org_id",
+  "billcom_dev_key"
+ ],
+ "fields": [
+  {
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Enable QuickBooks Sync"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "ERPNext Company",
+   "options": "Company"
+  },
+  {
+   "fieldname": "environment",
+   "fieldtype": "Select",
+   "label": "Environment",
+   "options": "Sandbox\nProduction",
+   "default": "Sandbox"
+  },
+  {
+   "fieldname": "cb0",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "sync_start_date",
+   "fieldtype": "Date",
+   "label": "Sync Documents Posted On or After",
+   "description": "Cut-over date. Older documents are never pushed to QuickBooks."
+  },
+  {
+   "fieldname": "connection_status",
+   "fieldtype": "Data",
+   "label": "Connection Status",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_auth",
+   "fieldtype": "Section Break",
+   "label": "Intuit App Credentials"
+  },
+  {
+   "fieldname": "client_id",
+   "fieldtype": "Data",
+   "label": "Client ID"
+  },
+  {
+   "fieldname": "client_secret",
+   "fieldtype": "Password",
+   "label": "Client Secret"
+  },
+  {
+   "fieldname": "redirect_uri",
+   "fieldtype": "Data",
+   "label": "Redirect URI",
+   "read_only": 1,
+   "description": "Add this exact URL to the Redirect URIs of your Intuit developer app."
+  },
+  {
+   "fieldname": "cb1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "realm_id",
+   "fieldtype": "Data",
+   "label": "QuickBooks Company (Realm) ID",
+   "read_only": 1
+  },
+  {
+   "fieldname": "access_token",
+   "fieldtype": "Password",
+   "label": "Access Token",
+   "hidden": 1
+  },
+  {
+   "fieldname": "refresh_token",
+   "fieldtype": "Password",
+   "label": "Refresh Token",
+   "hidden": 1
+  },
+  {
+   "fieldname": "access_token_expires_at",
+   "fieldtype": "Datetime",
+   "label": "Access Token Expires",
+   "read_only": 1
+  },
+  {
+   "fieldname": "oauth_state",
+   "fieldtype": "Data",
+   "label": "OAuth State",
+   "hidden": 1
+  },
+  {
+   "fieldname": "sb_push",
+   "fieldtype": "Section Break",
+   "label": "What ERPNext Sends to QuickBooks"
+  },
+  {
+   "fieldname": "push_sales_invoices",
+   "fieldtype": "Check",
+   "label": "Sales Invoices -> Invoices / Credit Memos",
+   "default": "1"
+  },
+  {
+   "fieldname": "push_purchase_invoices",
+   "fieldtype": "Check",
+   "label": "Purchase Invoices -> Bills / Vendor Credits",
+   "default": "1"
+  },
+  {
+   "fieldname": "cb2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "push_inventory_journal",
+   "fieldtype": "Check",
+   "label": "Daily Inventory and COGS Journal",
+   "default": "1"
+  },
+  {
+   "fieldname": "push_journal_entries",
+   "fieldtype": "Check",
+   "label": "Manual Journal Entries",
+   "default": "0"
+  },
+  {
+   "fieldname": "sb_pull",
+   "fieldtype": "Section Break",
+   "label": "What ERPNext Reads from QuickBooks"
+  },
+  {
+   "fieldname": "pull_payments",
+   "fieldtype": "Check",
+   "label": "Customer Payments and Bill Payments",
+   "default": "1",
+   "description": "Payments are mastered in QuickBooks / Bill.com and mirrored into ERPNext as Payment Entries."
+  },
+  {
+   "fieldname": "default_bank_account",
+   "fieldtype": "Link",
+   "label": "Default ERPNext Bank / Clearing Account for Pulled Payments",
+   "options": "Account"
+  },
+  {
+   "fieldname": "cb3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "last_pull",
+   "fieldtype": "Datetime",
+   "label": "Last Successful Pull",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_map",
+   "fieldtype": "Section Break",
+   "label": "Account Mapping"
+  },
+  {
+   "fieldname": "default_qbo_income_account_id",
+   "fieldtype": "Data",
+   "label": "Fallback QuickBooks Income Account ID"
+  },
+  {
+   "fieldname": "default_qbo_expense_account_id",
+   "fieldtype": "Data",
+   "label": "Fallback QuickBooks COGS Account ID"
+  },
+  {
+   "fieldname": "account_map",
+   "fieldtype": "Table",
+   "label": "ERPNext Account -> QuickBooks Account",
+   "options": "QuickBooks Account Map"
+  },
+  {
+   "fieldname": "sb_bill",
+   "fieldtype": "Section Break",
+   "label": "Bill.com (history load)"
+  },
+  {
+   "fieldname": "billcom_username",
+   "fieldtype": "Data",
+   "label": "Bill.com User Name"
+  },
+  {
+   "fieldname": "billcom_password",
+   "fieldtype": "Password",
+   "label": "Bill.com Password"
+  },
+  {
+   "fieldname": "cb4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "billcom_org_id",
+   "fieldtype": "Data",
+   "label": "Bill.com Organization ID"
+  },
+  {
+   "fieldname": "billcom_dev_key",
+   "fieldtype": "Password",
+   "label": "Bill.com Developer Key"
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-09 19:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Pronto Costing",
+ "name": "QuickBooks Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1
+  },
+  {
+   "role": "Accounts Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "issingle": 1
+}
