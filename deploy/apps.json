@@ -1,4 +1,4 @@
 [
   { "url": "https://github.com/frappe/erpnext", "branch": "version-16" },
-  { "url": "https://<TOKEN>@github.com/<YOUR-ORG>/pronto_costing.git", "branch": "main" }
+  { "url": "https://<TOKEN>@github.com/jaspronto/myERP.git", "branch": "main" }
 ]
