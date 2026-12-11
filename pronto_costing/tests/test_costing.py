@@ -230,6 +230,7 @@ class TestOrderCosting(ERPNextTestSuite):
 		self.assertEqual(s.gross_margin, 420)
 		self.assertEqual(s.unbilled_delivered, 720)
 		self.assertEqual(s.est_cost_to_complete, 180)    # 4 units left at 45 valuation
+		self.assertEqual(s.committed_purchases, 0)       # components and CM build fully received
 		self.assertEqual(s.projected_margin, 1200 - 300 - 180)
 		self.assertEqual(s.flow_status, "Partly delivered")
 

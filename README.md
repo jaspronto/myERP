@@ -40,6 +40,7 @@ Items that are not batch/serial tracked still get the correct total cost, shown 
 ### What users must do for the trace to work
 
 * Tick **Is Contract Manufacturer** on CM suppliers (Accton, VVDN, ...).
+* In **Stock Settings**, tick **Activate Serial / Batch No for Item** (off by default in ERPNext v16).
 * Turn on **Has Batch No** or **Has Serial No** on finished goods (and on components whose
   vendor you want to see per order).
 * Turnkey build: ordinary Purchase Order to the CM. Fill **Sales Order** on the PO line when

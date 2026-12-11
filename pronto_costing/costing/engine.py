@@ -222,7 +222,7 @@ class OrderCostBuilder:
 		# components Pronto supplies to the CM
 		for r in frappe.db.sql(
 			f"""select sco.name, sco.supplier, sco.transaction_date, si.rm_item_code, si.required_qty,
-				si.supplied_qty, si.consumed_qty, si.amount
+				si.supplied_qty, si.consumed_qty, greatest(ifnull(si.amount, 0), ifnull(si.rate, 0) * si.required_qty) amount
 			from `tabSubcontracting Order` sco
 			join `tabSubcontracting Order Supplied Item` si on si.parent = sco.name
 			where sco.docstatus = 1 and sco.purchase_order in ({_in(pos)})""", pos, as_dict=True):
@@ -266,12 +266,26 @@ class OrderCostBuilder:
 
 	def open_commitments(self):
 		"""Value of linked purchase order lines not yet received (or, for drop-ship, not yet billed)."""
+		# a consigned-build (subcontracted) PO line is received through its Subcontracting Order,
+		# not on the PO line itself, so take its received share from there
+		sub_lines = [r.name for r in self.po_items if r.is_subcontracted]
+		sub_done = {}
+		if sub_lines:
+			for row in frappe.db.sql(
+				f"""select i.purchase_order_item, sum(i.qty) qty, sum(i.received_qty) received
+				from `tabSubcontracting Order Item` i join `tabSubcontracting Order` o on o.name = i.parent
+				where o.docstatus = 1 and i.purchase_order_item in ({_in(sub_lines)})
+				group by i.purchase_order_item""", sub_lines, as_dict=True):
+				sub_done[row.purchase_order_item] = min(flt(row.received) / flt(row.qty), 1.0) if flt(row.qty) else 0.0
 		total = 0.0
 		for r in self.po_items:
 			if r.status in ("Closed", "Completed") or not flt(r.qty):
 				continue
-			open_qty = max(flt(r.qty) - flt(r.received_qty), 0)
-			total += open_qty / flt(r.qty) * flt(r.base_net_amount)
+			if r.is_subcontracted:
+				open_share = 1.0 - sub_done.get(r.name, 0.0)
+			else:
+				open_share = max(flt(r.qty) - flt(r.received_qty), 0) / flt(r.qty)
+			total += open_share * flt(r.base_net_amount)
 		return total
 
 	def estimate_to_complete(self):
